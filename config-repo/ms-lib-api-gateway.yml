@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: seguridad-service
+          uri: lb://ms-seguridad
+          predicates:
+            - Path=/auth/**
+
+        - id: reserva-service
+          uri: lb://ms-reserva
+          predicates:
+            - Path=/api/reservas/**
+
+        - id: cliente-service
+          uri: lb://ms-cliente
+          predicates:
+            - Path=/api/clientes/**
+
+        - id: programacion-service
+          uri: lb://ms-programacion
+          predicates:
+            - Path=/api/programaciones/**
+
+        - id: destino-service
+          uri: lb://ms-destino
+          predicates:
+            - Path=/api/destinos/**
